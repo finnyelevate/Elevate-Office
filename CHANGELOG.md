@@ -1,5 +1,32 @@
 # Elevate Office — changelog
 
+## Build 1.49.0 — 2026-11-30
+City utilities and a sharper Surrey air photo on both maps, the PM map's layers on the Points map, and scope lines that untick the line they replace. The Strata plan work is still held.
+- **PM › Job map and Points › Map: Utilities.** A Utilities tick box with Storm, Sanitary and Water draws the city's own utility map over ours, the same way the Field app does since Field 35.10. Cities so far: Surrey, Delta, City of Langley, Township of Langley, Burnaby, Chilliwack and City of North Vancouver.
+  - Click a pipe or a manhole for what the city records: size, material, rim, inverts, slope, year, and for a main the upstream and downstream manholes. The line says whether it is storm, sanitary or water. Every answer carries the caution that it is the city's record, approximate, and not a locate.
+  - Colours are each city's own (Surrey: storm green, sanitary dark red, water blue; Burnaby: storm purple, sanitary brown).
+  - Outside those cities the map says there is no city data there yet.
+- **Kept light on the cities' servers, so nobody gets blocked.**
+  - One picture per ticked utility type for the whole view, never one per map tile. Storm and Sanitary together are two requests.
+  - Shown at block level only. Zoomed out, nothing is asked.
+  - Nothing is asked until the map has sat still for a second, and never more than one batch to a city every 1.5 seconds. A picture is reused while you move inside it.
+  - Utilities starts unticked on every quote and every points file, on each map separately, and is never remembered. A map on a tab that isn't showing asks nothing.
+  - If a city doesn't answer, the map says so and waits 20 seconds before trying again.
+- **PM › Job map and Points › Map: City photo.** A City photo tick box lays the City of Surrey's own 2025 air photo over the standard one at block level. It is one picture per view, asked the same careful way as the utilities. Surrey only for now; other cities can follow. The tick is remembered, and it starts off.
+  - Surrey's photo is not offered as ready-cut map tiles, so it can't simply replace the standard photo square by square: that would mean dozens of requests each time the map moves, which is what got the Field app blocked. One picture per view avoids that. It takes about four seconds to arrive; the standard photo shows meanwhile.
+- **PM › Save map image includes the city photo and the utilities** when they are ticked, so the saved map can stand in for a screenshot of the city's GIS. Interest lines now keep their light blue in the saved picture.
+- **Points › Map has the PM job map's layers.** Interest lines, Addresses, Lot labels (PID and plan number), Monuments with the Destroyed tick box, and Our jobs. They are drawn by the same code as on the PM map, so the two can't drift apart, and the tick boxes are shared between the two maps.
+  - Click a provincial monument for its record line, a job pin for its job and quote number, or an empty spot for the interest parcel there.
+  - Lot lines on the Points map now leave the interest parcels out, as on the PM map; they are drawn separately in light blue.
+  - Our jobs needs Job Files - Documents connected on the PM tab.
+  - ParcelMap BC's public layer has no lot number (its name field repeats the PID), so the lot label stays PID and plan.
+- **PM › Scope lines: ticking a line that replaces another unticks the one it replaces.** Current Legal property line + Area calculation unticks Existing Property lines; Visible utilities + Inverts unticks Visible utilities; the Delta trees line does the same. A note under the lines says what was unticked, with Undo.
+  - The rule is read from the amber hint already on the line ("… untick Existing Property lines"), so the scope library needs no change and any future hint worded that way works.
+  - Unticking the replacement ticks the original back, but only if the app was the one that unticked it.
+- **Checked:** 87 new scripted checks; the 329 from 1.48.2 pass. The built page was also run in a real Chrome against stand-in city servers to check the layer order (photo, lot lines, utilities, drawing), the click answer and Save map image; that picture is in the build folder (`layer-order-check-1.49.0.png`).
+- **Checked against the real cities, 2026-11-30, from the office network:** all seven answered, Surrey included (the block of 2026-11-29 has lifted); each returned a utility picture that the browser allows into a saved image; Surrey's 2025 photo returned in 3.9 seconds.
+- **Not checked:** this build itself against the real city servers and the real air photo (it can't reach them until it is uploaded). So how Surrey's photo and the utility colours look together is unseen.
+
 ## Build 1.48.2 — 2026-11-26
 One tweak from the first look at 1.48.1.
 - **Maps: our control stands out in its own colour.** Traverse hubs, control nails and spikes (OCN, OCNT, OPM, ORLT, OSPK, OCC, OIB, OMAG, ORBR, OSC, OSM, OSP: the codes the AutoMap puts on the CONTROL layer) are drawn in magenta, and the point number beside each takes a lighter tint of the same colour. On the PM job map and the Points › Map.
