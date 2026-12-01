@@ -1,5 +1,48 @@
 # Elevate Office — changelog
 
+## Build 1.50.3 — 2026-12-01
+One setting changed from 1.50.2. It includes everything in 1.50.0 to 1.50.2.
+- **Maps: repeat shots are matched within 5 cm, not 10 cm.** Two control shots, or two pin shots, count as the same mark only when they are within 5 cm of each other; then the lowest point number is the one shown. Our control is not normally set within 10 cm of other control, and repeat shots on a mark agree to 5 cm or better.
+  - Shots further apart than that are drawn as separate marks, so a repeat shot that is out by more than 5 cm now shows up beside the original.
+- **Checked:** 2 new scripted checks; the 509 from 1.50.2 pass, with the distances in them changed to match. Not checked by hand in Chrome or on a real job file.
+
+## Build 1.50.2 — 2026-12-01
+One more change to how control shows on the maps. It includes everything in 1.50.0 and 1.50.1.
+- **Maps: a mark shot more than once shows once, under its lowest point number.** Where a points file has the same control point several times (100 by total station, then 1000 and 2000 by GPS), only the lowest number, the original, is drawn and labelled. On the Points › Map and on points files on the PM job map.
+  - **What counts as the same mark:** shots of the same kind (control with control, pins with pins) within 10 cm of each other. A control nail beside a pin stays two symbols.
+  - **Nothing is lost.** Clicking the mark lists the other numbers ("also shot as 1000, 2000"). On the Points map, a **Repeat shots** tick box shows every shot again, and the line under the map says how many are hidden.
+  - Pins are folded the same way as control. Topo and utility shots are never folded.
+  - The points file itself is not changed; this is only what the map draws.
+- **Checked:** 24 new scripted checks; the 485 from 1.50.1 pass. Not checked by hand in Chrome or on a real job file.
+
+## Build 1.50.1 — 2026-12-01
+One addition straight after 1.50.0. It includes everything in 1.50.0.
+- **Maps: the tag number beside our control.** A control point's label now carries what follows the code in its description, so "100 OCN" with the description "OCN 4563" reads **100 OCN 4563**. On the Points › Map, and on points files on the PM job map once zoomed in far enough to show the code.
+  - Applies to the codes the AutoMap plots a number for: OCN, OCNT, OPM, ORLT, and MON, MONUMENT, OCM, OMON.
+  - A description with nothing after the code is unchanged. A long note after the code is cut short on the map; clicking the point still gives the whole description.
+- **Checked:** 13 new scripted checks; the 472 from 1.50.0 pass. Not checked by hand in Chrome.
+
+## Build 1.50.0 — 2026-12-01
+Our utility shots get their plan symbols, the Surrey photo and the Points map lot lines come on by themselves, and three things are brought over from the Field app. The Strata plan work is still held.
+- **Maps: utility shots drawn with our plan symbols.** On the Points › Map and on points files added to the PM job map, a shot coded as a utility is drawn with the symbol from our plans in place of the blue dot, so you can see which of the city's manholes, catch basins and hydrants have been picked up.
+  - **Coloured by service, to match the city's lines:** storm green, sanitary dark red, water blue, gas yellow, and telecom, hydro, poles and lights orange. A plain "MH", "IC" or valve with no service in its code is black.
+  - **Storm:** catch basins (top entry, side entry, round), storm manholes, storm inspection chambers. **Sanitary:** manholes, inspection chambers, valves. **Water:** hydrants, valves, meters. **Gas:** valves. **Telecom and hydro:** Telus, Hydro, Shaw, Bell and Rogers manholes. **Poles and lights:** poles, poles with a light, davit street lights, guys, traffic signals.
+  - Storm and sanitary manholes are the same circle on our plans, so on the map the colour tells them apart, and zoomed right in each carries its plan label (MHS, MHD, CB, HYD, WV…).
+  - Clicking one gives the legend wording, for example "on the plan: catch basin, side entry".
+  - Codes and symbols come from ELEV-AUTOMAP-2026 and the 2016 blocks folder; sizes follow the 2026 frames, with the large pole and signal symbols held back so they don't crowd the map.
+  - **Unchanged:** ground, gutter, sidewalk, edge and tree shots stay blue dots. Control stays magenta and pins black.
+  - **No symbol yet** (their block drawings aren't in the 2016 folder): Telus and utility boxes (BCTBX, TBX, UBX, MUV), SUMP, post-top lights (LPT), and NB, HBX and HV. They stay dots. The directional catch basin codes CE, CN and CW take the plain catch basin, and the directional pole codes PN, PNE, PSE and PNSEW take the plain pole, for the same reason.
+- **Maps: the city photo shows without being ticked.** Where a city has a sharper photo (Surrey so far) it now comes on by itself at block level. Untick City photo to go back to the standard one; that choice is remembered.
+  - It also shows from one zoom level further out (zoom 16, as in the Field app).
+  - It is still one picture per view, asked a second after the map stops, so opening a Surrey quote sends Surrey one request without anyone ticking anything.
+- **Points › Map: lot lines on by default.** Lot lines, interest lines and lot labels show as soon as the map opens. Unticking Lot lines is now remembered.
+- **From the Field app: utilities for Mission and White Rock.** Nine cities now. White Rock publishes each layer on its own, so Storm and Sanitary together are four pictures there. A zero rim, invert or slope in a city's records means "not recorded" and is left out of the click answer.
+- **From the Field app: a provincial monument's published coordinates.** Clicking a monument on either map now shows its northing, easting and elevation with their stated precision, the UTM zone, the datums, its class and its condition, from the province's high-precision list. An approximate elevation or a condition other than good is in red. Monuments that aren't in that list say so.
+- **Small fix:** the outline round map labels no longer spikes on letters like M and W.
+- **Checked:** 56 new scripted checks; the 416 from 1.49.0 pass, a few updated for the new defaults. The built page was run in a real Chrome and the symbols looked at: `utility-symbols-1.50.0.png` in the build folder is the app's own drawing of every new symbol, over a stand-in background.
+- **Not checked:** this build against the real city and provincial servers, or the symbols over a real air photo with real job data.
+- **Known limits:** a city is chosen by a rectangle round it, so in the strip of Surrey just west of White Rock the map asks White Rock and shows nothing. A description is matched on its first word exactly as the AutoMap does, so a shot described "S" is a sanitary manhole and one described "D" a storm manhole.
+
 ## Build 1.49.0 — 2026-11-30
 City utilities and a sharper Surrey air photo on both maps, the PM map's layers on the Points map, and scope lines that untick the line they replace. The Strata plan work is still held.
 - **PM › Job map and Points › Map: Utilities.** A Utilities tick box with Storm, Sanitary and Water draws the city's own utility map over ours, the same way the Field app does since Field 35.10. Cities so far: Surrey, Delta, City of Langley, Township of Langley, Burnaby, Chilliwack and City of North Vancouver.
