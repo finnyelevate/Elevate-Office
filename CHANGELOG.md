@@ -1,5 +1,26 @@
 # Elevate Office — changelog
 
+## Build 1.51.0 — 2026-12-02
+The map changes from the Field app's Build 35.16: utilities for six more cities, including Vancouver and Abbotsford. The Strata plan work is still held.
+- **Maps: utilities for six more cities.** Vancouver, Abbotsford, Coquitlam, Maple Ridge, Port Coquitlam and Port Moody, on the PM job map and the Points › Map. Fifteen cities now.
+- **Coquitlam, Maple Ridge, Port Coquitlam and Port Moody** work like the cities already there: the city's own utility picture over the map, and a click for the record.
+  - Port Moody's records are the fullest: upstream and downstream manhole names and inverts, slope, length, and for a manhole its rim, depth and up to five inverts.
+  - Coquitlam and Maple Ridge give inverts on sanitary mains. Port Coquitlam gives size and material on mains, and rim and bottom elevations on manholes.
+  - Some structures in Maple Ridge only appear from about one zoom step closer than the mains; that is the city's own limit.
+- **Vancouver and Abbotsford publish records, not a map picture, so the app draws them itself.**
+  - Lines are in the service colour with a white edge: storm green, sanitary dark red, water blue, and Vancouver's combined sewers brown. A combined sewer shows when either Storm or Sanitary is ticked.
+  - The city's structures are plain filled marks — ● manhole, ■ catch basin, ◆ hydrant, ▲ valve — so they are never mistaken for our own shots, which keep the plan symbols and are drawn on top.
+  - A click is answered from what is already on the map, with no further request to the city.
+  - **Vancouver's open data has no inverts and no pipe size on sewer mains** (only what the main carries and its material); the click says so. Manholes have a cover elevation; water mains have size, material, lining and year.
+  - **Abbotsford** gives size, upstream and downstream inverts, the manhole at each end, rim elevations and drawing numbers. Its type, material and status fields are code numbers only, so they are left out.
+  - One request per record set for the view plus a margin: three for storm and sanitary in Vancouver, six in Abbotsford, three more with Water. They are kept while you stay inside the area fetched, asked only after the map has been still for a second, and held to one batch every 1.5 seconds per city, like the picture cities.
+- **Click answers read more of the cities' own field names** (the Field app's current list), so sizes, inverts and manhole numbers come through for the new cities.
+- **Already matching the Field app:** utility symbols for our shots, tag numbers beside control, repeat shots folded at 5 cm, and the city photo on by default all went into Field 35.16 from Office 1.50, so there was nothing to bring back for those.
+- **Checked:** 43 new scripted checks; the 511 from 1.50.3 pass, two updated because Vancouver is no longer "outside the cities". The built page was run in a real Chrome with stand-in data; `city-records-drawing-1.51.0.png` in the build folder shows Vancouver-style records with our symbols on top.
+- **Checked against the real cities, 2026-12-02, from the office network:** all six answered. Vancouver and Abbotsford returned records; the four picture cities, and Mission and White Rock from 1.50, each returned a picture the browser allows into a saved map image.
+- **Not checked:** this build itself against the real servers, or the real lines by eye.
+- **Known limits:** a city is still chosen by a rectangle round it, and the smallest rectangle wins. Port Coquitlam's rectangle takes in part of Coquitlam's town centre (City Hall and Coquitlam Centre fall inside it), so the map there asks Port Coquitlam and shows nothing. Other rectangles may overlap at city edges in the same way. Richmond, New Westminster, the District of North Vancouver, West Vancouver and Pitt Meadows are not available yet.
+
 ## Build 1.50.3 — 2026-12-01
 One setting changed from 1.50.2. It includes everything in 1.50.0 to 1.50.2.
 - **Maps: repeat shots are matched within 5 cm, not 10 cm.** Two control shots, or two pin shots, count as the same mark only when they are within 5 cm of each other; then the lowest point number is the one shown. Our control is not normally set within 10 cm of other control, and repeat shots on a mark agree to 5 cm or better.
