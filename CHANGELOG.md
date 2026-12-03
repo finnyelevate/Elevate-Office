@@ -1,5 +1,24 @@
 # Elevate Office — changelog
 
+## Build 1.52.0 — 2026-12-03
+Sharper city air photos for ten more places, in order of where the jobs are, and the right city at a boundary. The Strata plan work is still held.
+- **Maps: City photo for ten more places.** On the PM job map and the Points › Map, the city's own air photo is laid over the standard one at block level, on by default, exactly as Surrey's has been since 1.50.
+  - **Township of Langley** 2025 · **Abbotsford** 2024 · **City of North Vancouver** 2026 · **District of North Vancouver** 2024 · **Coquitlam** 2026 · **Burnaby** 2025 · **Chilliwack** 2025 · **White Rock** 2025 · **Port Coquitlam** 2025 · **City of Langley** 2025.
+  - With Surrey, that is about seven in ten of our jobs by where they have been.
+  - Each is the city's newest photo that can be drawn as one picture. Abbotsford has a 2025 photo, but its server only hands it out as map tiles in a different grid, so the 2024 one is used.
+  - Still one picture per view, asked a second after the map stops, and never more than one batch to a city every 1.5 seconds.
+  - The City photo tick box lists the cities. Unticking it still turns all of them off and is remembered.
+- **Not available yet:** Vancouver, Maple Ridge, Delta and Mission do not publish a photo on the map servers we can read; Port Moody's newest photo comes back blank and its older one takes half a minute. Richmond, New Westminster, West Vancouver and Pitt Meadows have not been reachable at all. Those places keep the standard photo.
+- **Maps: the right city where two cities' areas overlap.** Cities are picked by a rectangle round each one, and some rectangles overlap: Port Coquitlam's covers Coquitlam's town centre, White Rock's sits inside Surrey's, the City of Langley's inside the Township's, the City of North Vancouver's inside the District's. In those places the app now asks ParcelMap BC which municipality the lots are in, and uses that city for both the photo and the utilities.
+  - Fixes the two limits noted in 1.50 and 1.51: Coquitlam City Hall and Coquitlam Centre now get Coquitlam's utilities and photo, and the strip of Surrey west of White Rock gets Surrey's.
+  - One small request to the province per few hundred metres, remembered. Outside the overlaps nothing changes and nothing extra is asked. If the province doesn't answer, the smaller rectangle is used, as before.
+- **Maps: a city's photo no longer blanks out the neighbour.** Burnaby's and Port Coquitlam's photos come back plain white outside the city limit, and White Rock's plain black. That blank part is now made see-through, so the standard photo shows there. Surrey's and the Township's photos run past their limits and needed nothing.
+- **District of North Vancouver:** photo only. Ticking Utilities there says there is no city data yet.
+- **Checked against the real cities, 2026-12-03, from the office network:** each of the ten photos returned a picture the browser allows into a saved map image, in 0.3 to 3 seconds (Coquitlam the slowest). The blank areas at the Burnaby, Port Coquitlam and White Rock limits were measured there too.
+- **Checked:** 35 new scripted checks; the 554 from 1.51.0 pass, a few adjusted now that more cities have a photo. The see-through edge was run in a real Chrome with a half-blank stand-in photo, including Save map image.
+- **Not checked:** this build itself against the real servers, or any of the new photos by eye.
+- **Known limits:** making the blank part see-through also clears any pure white or pure black speck inside the photo near a city limit; the standard photo shows through there. When you cross from one city into another inside an overlap, the first city may be asked once more before the answer arrives.
+
 ## Build 1.51.0 — 2026-12-02
 The map changes from the Field app's Build 35.16: utilities for six more cities, including Vancouver and Abbotsford. The Strata plan work is still held.
 - **Maps: utilities for six more cities.** Vancouver, Abbotsford, Coquitlam, Maple Ridge, Port Coquitlam and Port Moody, on the PM job map and the Points › Map. Fifteen cities now.
